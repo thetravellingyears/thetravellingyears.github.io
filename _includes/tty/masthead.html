@@ -1,0 +1,18 @@
+{%- comment -%}
+Cabecera: wordmark en SVG con versión clara y oscura, y menú de 6 elementos (_data/navigation.yml).
+     include tty/masthead.html
+{%- endcomment -%}
+<a class="tty-skip" href="#main">Skip to content</a>
+<header class="tty-container tty-header">
+  <a class="tty-masthead" href="{{ '/' | relative_url }}" aria-label="The Travelling Years, home"{% if page.url == '/' %} aria-current="page"{% endif %}>
+    <img class="tty-wm-light" src="{{ '/assets/logo/tty-wordmark-tinta.svg' | relative_url }}" alt="The Travelling Years" width="967" height="99">
+    <img class="tty-wm-dark" src="{{ '/assets/logo/tty-wordmark-papel.svg' | relative_url }}" alt="" width="967" height="99">
+  </a>
+  <nav class="tty-nav" aria-label="Main">
+    <ul>
+      {%- for item in site.data.navigation.main %}
+      <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,121 @@
+// Componentes editoriales del Concepto A. Marcado de ejemplo en _includes/tty/.
+.tty-masthead { display: inline-block; line-height: 0; }
+.tty-masthead img { height: clamp(22px, 3.4vw, 32px); width: auto; }
+.tty-masthead .tty-wm-dark { display: none; }
+@media (prefers-color-scheme: dark) { .tty-masthead .tty-wm-light { display: none; } .tty-masthead .tty-wm-dark { display: inline; } }
+
+.tty-nav { font-family: var(--tty-sans); font-size: var(--tty-fs-nav); font-weight: 500; }
+.tty-nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--tty-space-2) var(--tty-space-5); }
+.tty-nav a { color: var(--tty-ink); display: inline-flex; align-items: center; min-height: var(--tty-target); min-width: var(--tty-target); }   /* objetivo ≥ 44 px */
+.tty-nav a[aria-current="page"] { text-decoration-thickness: 3px; }
+
+/* Firma de sección: es un enlace, así que va subrayada como todos (D26). Objetivo de 44 px de alto. */
+.tty-section { font-family: var(--tty-sans); font-size: var(--tty-fs-small); font-weight: 600; color: var(--tty-accent);
+  display: inline-flex; align-items: center; min-height: var(--tty-target); margin-bottom: 0; }
+a.tty-section:hover { color: var(--tty-accent); text-decoration-thickness: 2px; }
+
+.tty-button { display: inline-flex; align-items: center; min-height: var(--tty-target); padding: 10px 20px;
+  font-family: var(--tty-sans); font-weight: 600; font-size: 1rem; border: 0; border-radius: var(--tty-radius);
+  background: var(--tty-primary); color: var(--tty-on-primary); text-decoration: none; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .tty-button { background: var(--tty-link); } }
+.tty-button:hover { text-decoration: underline; color: var(--tty-on-primary); }
+/* Única excepción a "enlaces siempre subrayados": el botón, que se distingue por su forma. */
+
+.tty-checked, .tty-update, .tty-correction { font-family: var(--tty-sans); font-size: var(--tty-fs-small); line-height: 1.5;
+  padding: var(--tty-space-4); margin: var(--tty-space-5) 0; border-radius: var(--tty-radius); max-width: var(--tty-measure); }
+.tty-checked { background: var(--tty-surface); color: var(--tty-ink); }
+.tty-checked p, .tty-update p, .tty-correction p { margin: 0; }
+.tty-checked strong, .tty-update strong, .tty-correction strong { font-weight: 600; }
+.tty-update { background: var(--tty-notice); color: var(--tty-ink); }
+.tty-update strong { color: var(--tty-alert); }
+.tty-correction { background: var(--tty-correction); color: var(--tty-ink); }
+.tty-correction strong { color: var(--tty-accent); }
+
+figure { margin: var(--tty-space-6) 0; }
+figcaption { font-family: var(--tty-sans); font-size: var(--tty-fs-small); color: var(--tty-muted); margin-top: var(--tty-space-2); max-width: var(--tty-measure); }
+
+.tty-card { padding-block: var(--tty-space-5); border-top: 1px solid var(--tty-rule); }
+.tty-card h3 { margin: 0 0 var(--tty-space-2); }
+/* Titular de tarjeta: enlace subrayado (D26) en tinta; 26 px de línea + 18 px de relleno = 44 px. */
+.tty-card h3 a { color: var(--tty-ink); display: inline-block; padding-block: 9px; margin-block: -9px; }
+.tty-card h3 a:hover { color: var(--tty-ink); text-decoration-thickness: 2px; }
+
+.tty-footer { font-family: var(--tty-sans); font-size: var(--tty-fs-small); color: var(--tty-muted); border-top: 1px solid var(--tty-rule);
+  padding-block: var(--tty-space-6); margin-top: var(--tty-space-8); }
+
+// ---------------------------------------------------------------
+// Sitio v1: piezas de la plantilla (solo tokens del Concepto A)
+// ---------------------------------------------------------------
+.tty-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+main:focus { outline: none; }
+
+// Cabecera
+.tty-header { padding-top: var(--tty-space-5); padding-bottom: var(--tty-space-2); border-bottom: 1px solid var(--tty-rule); }
+.tty-masthead { min-height: var(--tty-target); display: inline-flex; align-items: center; }
+.tty-nav { margin-top: var(--tty-space-2); }
+.tty-nav ul { gap: 0 var(--tty-space-5); }
+main.tty-container { padding-top: var(--tty-space-6); }
+
+// Rótulo de ejemplo o de página en construcción
+.tty-example-banner { background: var(--tty-notice); color: var(--tty-ink); font-family: var(--tty-sans);
+  font-size: var(--tty-fs-small); border-bottom: 1px solid var(--tty-rule); }
+.tty-example-banner p { margin: 0; padding-block: var(--tty-space-3); max-width: var(--tty-measure); }
+.tty-example-banner strong { color: var(--tty-alert); }
+
+// Texto pendiente
+.tty-placeholder { font-family: var(--tty-sans); font-size: var(--tty-fs-small); line-height: 1.5; color: var(--tty-ink);
+  background: var(--tty-surface); border-left: 4px solid var(--tty-alert); border-radius: var(--tty-radius);
+  padding: var(--tty-space-3) var(--tty-space-4); margin: 0 0 var(--tty-space-5); max-width: var(--tty-measure); }
+.tty-placeholder p { margin: 0; }
+.tty-placeholder strong, .tty-placeholder-inline strong { color: var(--tty-alert); }
+.tty-placeholder-inline { font-family: var(--tty-sans); font-size: var(--tty-fs-small); }
+
+// Cabeceras de página y artículo
+.tty-page-header, .tty-article-header { max-width: var(--tty-measure); margin-bottom: var(--tty-space-5); }
+.tty-article-header h1 { margin-top: var(--tty-space-1); }
+.tty-dek { font-size: 1.125em; line-height: 1.45; color: var(--tty-ink); margin: 0 0 var(--tty-space-3); }
+.tty-card .tty-dek { font-size: 1em; margin-bottom: var(--tty-space-2); }
+.tty-card .tty-meta { margin: 0; }
+.tty-label-heading { font-family: var(--tty-sans); font-size: var(--tty-fs-small); font-weight: 600; letter-spacing: .02em;
+  text-transform: uppercase; color: var(--tty-muted); margin: 0 0 var(--tty-space-2); }
+.tty-article-footer { max-width: var(--tty-measure); margin-top: var(--tty-space-7); }
+
+// Portada: una columna en el teléfono; lista + columna estrecha en el computador
+.tty-home-intro { font-size: var(--tty-fs-h3); line-height: 1.4; max-width: var(--tty-measure); margin: 0 0 var(--tty-space-6); }
+.tty-home { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tty-space-7); }
+@media (min-width: 900px) { .tty-home { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--tty-space-8); } }
+.tty-home .tty-card:first-of-type { border-top: 2px solid var(--tty-primary); }
+.tty-home-sections { margin-top: var(--tty-space-6); }
+.tty-link-list { list-style: none; padding: 0; margin: 0; font-family: var(--tty-sans); }
+.tty-link-list a, .tty-archive a { display: inline-flex; align-items: center; min-height: var(--tty-target); }
+.tty-archive { list-style: none; padding: 0; }
+.tty-archive li { border-top: 1px solid var(--tty-rule); padding-block: var(--tty-space-1); }
+.tty-archive .tty-meta { display: block; margin-bottom: var(--tty-space-2); }
+
+// Newsletter y formulario
+.tty-newsletter { background: var(--tty-surface); border-radius: var(--tty-radius); padding: var(--tty-space-5);
+  max-width: var(--tty-measure); margin: var(--tty-space-5) 0; }
+.tty-home-side .tty-newsletter { margin-top: 0; }
+.tty-newsletter-title { font-size: var(--tty-fs-h3); margin: 0 0 var(--tty-space-2); }
+.tty-newsletter p:last-child { margin-bottom: 0; }
+.tty-form label { display: block; font-family: var(--tty-sans); font-weight: 600; font-size: 1rem; margin-bottom: var(--tty-space-2); }
+.tty-form-row { display: flex; flex-wrap: wrap; gap: var(--tty-space-2); margin-bottom: var(--tty-space-3); }
+.tty-form input[type="email"] { flex: 1 1 14em; min-height: var(--tty-target); padding: 8px 12px; font: inherit; font-family: var(--tty-sans);
+  font-size: 1.0625rem; color: var(--tty-ink); background: var(--tty-paper); border: 2px solid var(--tty-muted); border-radius: var(--tty-radius); }
+.tty-form .tty-button { flex: 0 0 auto; }
+
+// Pie: enlaces en lista, cada uno con 44 px de alto
+.tty-footer-links { list-style: none; padding: 0; margin: 0 0 var(--tty-space-4); display: flex; flex-wrap: wrap; gap: 0 var(--tty-space-5); }
+.tty-footer-links a { display: inline-flex; align-items: center; min-height: var(--tty-target); }
+
+// Texto del artículo
+.tty-prose > :first-child { margin-top: 0; }
+.tty-prose li { margin-bottom: .35em; }
+.tty-prose blockquote { margin: var(--tty-space-5) 0; padding-left: var(--tty-space-4); border-left: 3px solid var(--tty-rule); font-style: italic; }
+.tty-prose table { border-collapse: collapse; width: 100%; font-family: var(--tty-sans); font-size: var(--tty-fs-small); margin: var(--tty-space-5) 0; display: block; overflow-x: auto; }
+.tty-prose th, .tty-prose td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--tty-rule); vertical-align: top; }
+.tty-prose th { font-weight: 600; border-bottom-color: var(--tty-muted); }
+.tty-inshort { background: var(--tty-surface); border-radius: var(--tty-radius); padding: var(--tty-space-4) var(--tty-space-5); max-width: var(--tty-measure); margin: var(--tty-space-5) 0; }
+.tty-inshort-title { font-family: var(--tty-sans); font-size: var(--tty-fs-small); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 var(--tty-space-2); }
+.tty-inshort ul { margin: 0; padding-left: 1.1em; }

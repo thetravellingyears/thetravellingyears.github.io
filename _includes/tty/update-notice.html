@@ -1,0 +1,6 @@
+{%- comment -%}
+Aviso de vigencia: include tty/update-notice.html date="2027-02-10" text="ETIAS still has no official start date."
+{%- endcomment -%}
+<aside class="tty-update" aria-label="Update">
+  <p><strong>Updated <time datetime="{{ include.date }}">{{ include.date | date: "%-d %B %Y" }}</time>:</strong> {{ include.text }}</p>
+</aside>

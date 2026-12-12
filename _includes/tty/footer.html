@@ -1,0 +1,17 @@
+{%- comment -%}
+Pie con la declaración de independencia y enlaces institucionales (_data/navigation.yml).
+     include tty/footer.html
+{%- endcomment -%}
+<footer class="tty-footer">
+  <div class="tty-container">
+    <p>Independent journalism for travellers over 60. No commissions, no affiliate links, no sponsored trips.</p>
+    <nav aria-label="Footer">
+      <ul class="tty-footer-links">
+        {%- for item in site.data.navigation.footer %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <p>© {{ site.time | date: "%Y" }} The Travelling Years · {{ site.display_domain }}</p>
+  </div>
+</footer>

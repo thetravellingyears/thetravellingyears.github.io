@@ -1,0 +1,9 @@
+{%- comment -%}
+Obligatorio en piezas con normas, precios u horarios (D09, D12).
+     include tty/last-checked.html date="2027-01-08" next="2027-02-08" sources="EU Commission, Schengen calculator"
+{%- endcomment -%}
+<aside class="tty-checked" aria-label="Fact check">
+  <p><strong>Last checked:</strong> <time datetime="{{ include.date }}">{{ include.date | date: "%-d %B %Y" }}</time>.
+  {% if include.next %}Next review by <time datetime="{{ include.next }}">{{ include.next | date: "%-d %B %Y" }}</time>.{% endif %}
+  {% if include.sources %}Sources: {{ include.sources }}.{% endif %}</p>
+</aside>

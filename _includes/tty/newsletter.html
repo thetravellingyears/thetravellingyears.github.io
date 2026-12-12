@@ -1,0 +1,23 @@
+{%- comment -%}
+Espacio de la newsletter. Se activa al rellenar newsletter.form_action en _config.yml.
+     include tty/newsletter.html    ·   include tty/newsletter.html heading="h3"
+{%- endcomment -%}
+{%- assign nl = site.newsletter -%}
+{%- assign hx = include.heading | default: "h2" -%}
+{%- capture nl_id %}nl-{% increment tty_newsletter_count %}{% endcapture -%}
+<section class="tty-newsletter" aria-labelledby="{{ nl_id }}-title">
+  <{{ hx }} id="{{ nl_id }}-title" class="tty-newsletter-title">The newsletter</{{ hx }}>
+  {%- if nl.form_action and nl.form_action != "" %}
+  <p>One letter about every two weeks while travelling: what we found, what it cost and what changed.</p>
+  <form class="tty-form" action="{{ nl.form_action }}" method="post">
+    <label for="{{ nl_id }}-email">Email address</label>
+    <div class="tty-form-row">
+      <input id="{{ nl_id }}-email" name="{{ nl.email_field | default: 'email_address' }}" type="email" autocomplete="email" inputmode="email" required aria-describedby="{{ nl_id }}-note">
+      <button class="tty-button" type="submit">Subscribe</button>
+    </div>
+    <p id="{{ nl_id }}-note" class="tty-meta">{{ nl.note }} <a href="{{ '/privacy/' | relative_url }}">Privacy</a>.</p>
+  </form>
+  {%- else %}
+  <p class="tty-placeholder-inline"><strong>Not open yet.</strong> The sign-up form will appear here once the newsletter account is ready. <a href="{{ '/newsletter/' | relative_url }}">About the newsletter</a>.</p>
+  {%- endif %}
+</section>

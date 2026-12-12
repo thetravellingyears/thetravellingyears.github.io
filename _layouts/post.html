@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{%- assign sec = site.data.sections[page.section] -%}
+<article class="tty-article">
+  <header class="tty-article-header">
+    {%- if sec %}
+    {% include tty/section-label.html name=sec.name url=sec.url %}
+    {%- endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.description %}<p class="tty-dek">{{ page.description | escape }}</p>{% endif %}
+    <p class="tty-meta">{{ page.byline | default: site.byline }}
+      · <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+      · {% include tty/reading-time.html content=content %}
+      {%- if page.place %} · {{ page.place }}{% endif %}</p>
+  </header>
+
+  {%- if page.last_checked.date %}
+  {% include tty/last-checked.html date=page.last_checked.date next=page.last_checked.next sources=page.last_checked.sources %}
+  {%- endif %}
+  {%- for u in page.updates %}
+  {% include tty/update-notice.html date=u.date text=u.text %}
+  {%- endfor %}
+  {%- for c in page.corrections %}
+  {% include tty/correction.html date=c.date text=c.text %}
+  {%- endfor %}
+
+  {%- if page.photo %}
+    {%- if page.photo_alt == nil or page.photo_alt == "" %}
+    <p class="tty-placeholder"><strong>Missing alt text.</strong> Add photo_alt to the front matter before publishing.</p>
+    {%- endif %}
+  {% include tty/figure.html src=page.photo alt=page.photo_alt caption=page.photo_caption %}
+  {%- endif %}
+
+  {%- if page.in_short %}
+  {%- capture s %}{% for item in page.in_short %}- {{ item }}
+{% endfor %}{% endcapture %}
+  {% include tty/in-short.html content=s %}
+  {%- endif %}
+
+  <div class="tty-prose">
+    {{ content }}
+  </div>
+
+  <footer class="tty-article-footer">
+    {% include tty/newsletter.html %}
+    <p class="tty-meta">Found an error? See our <a href="{{ '/corrections/' | relative_url }}">corrections policy</a>. We take no commissions or sponsored trips: <a href="{{ '/independence-and-funding/' | relative_url }}">Independence &amp; Funding</a>.</p>
+  </footer>
+</article>

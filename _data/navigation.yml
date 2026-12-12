@@ -1,0 +1,40 @@
+# Menú principal (D12: 6 elementos, mismo orden en todas las páginas).
+# Los destinos existen en el sitio; si cambia uno, cambie también el permalink de su página.
+main:
+  - title: "Sitting Abroad"
+    url: /sitting-abroad/
+  - title: "Getting Around"
+    url: /getting-around/
+  - title: "Money & Rules"
+    url: /money-and-rules/
+  - title: "Field Notes"
+    url: /field-notes/
+  - title: "Start here"
+    url: /start-here/
+  - title: "About"
+    url: /about/
+
+# Pie: las seis páginas institucionales de D12, privacidad, contacto, archivo, newsletter y RSS.
+footer:
+  - title: "Start here"
+    url: /start-here/
+  - title: "About"
+    url: /about/
+  - title: "Editorial Principles"
+    url: /editorial-principles/
+  - title: "Corrections"
+    url: /corrections/
+  - title: "Independence & Funding"
+    url: /independence-and-funding/
+  - title: "AI Disclosure"
+    url: /ai-disclosure/
+  - title: "Privacy"
+    url: /privacy/
+  - title: "Contact"
+    url: /about/#contact
+  - title: "Archive"
+    url: /archive/
+  - title: "Newsletter"
+    url: /newsletter/
+  - title: "RSS"
+    url: /feed.xml

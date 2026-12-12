@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{%- assign sec = site.data.sections[page.section] -%}
+<header class="tty-page-header">
+  <h1>{{ page.title | escape }}</h1>
+  {%- if page.description %}<p class="tty-dek">{{ page.description | escape }}</p>{% endif %}
+</header>
+<div class="tty-prose">
+  {{ content }}
+</div>
+<section aria-labelledby="section-list-title">
+  <h2 id="section-list-title" class="tty-label-heading">{% if sec.series %}In this series{% else %}Articles{% endif %}</h2>
+  {%- assign posts = site.posts | where: "section", page.section -%}
+  {%- if posts.size > 0 %}
+    {%- for post in posts %}
+    {% include tty/article-card.html post=post hide_section=true %}
+    {%- endfor %}
+  {%- else %}
+    <div class="tty-card"><p>Nothing published in {{ page.title | escape }} yet.</p></div>
+  {%- endif %}
+</section>

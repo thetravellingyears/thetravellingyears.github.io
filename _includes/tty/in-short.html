@@ -1,0 +1,8 @@
+{%- comment -%}
+Recuadro "In short" para piezas largas (D12, 3.1). Uso en un artículo: escriba los puntos en el
+front matter como lista "in_short:" y el layout post lo muestra solo. Una vez por página.
+{%- endcomment -%}
+<aside class="tty-inshort" aria-labelledby="in-short-title">
+  <h2 id="in-short-title" class="tty-inshort-title">In short</h2>
+  {{ include.content | markdownify }}
+</aside>

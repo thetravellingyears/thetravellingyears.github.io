@@ -1,0 +1,12 @@
+{%- comment -%}
+Rótulo de página de ejemplo o de estructura pendiente. Lo añade el layout default.
+{%- endcomment -%}
+{%- if page.preview %}
+<div class="tty-example-banner" role="note">
+  <div class="tty-container"><p><strong>Example page, not journalism.</strong> Everything below (headline, dates, checks and corrections) is invented to test the article template. It is hidden from search engines, the sitemap and the RSS feed.</p></div>
+</div>
+{%- elsif page.placeholder %}
+<div class="tty-example-banner" role="note">
+  <div class="tty-container"><p><strong>Page under construction.</strong> This page shows its structure only; the final text has not been written yet. It is hidden from search engines until it is finished.</p></div>
+</div>
+{%- endif %}

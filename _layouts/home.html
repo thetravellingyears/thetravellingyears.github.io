@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<h1 class="tty-visually-hidden">{{ site.title }}</h1>
+<p class="tty-home-intro">{{ site.description }} <a href="{{ '/start-here/' | relative_url }}">Start here</a>.</p>
+
+<div class="tty-home">
+  <section class="tty-home-latest" aria-labelledby="latest-title">
+    <h2 id="latest-title" class="tty-label-heading">Latest</h2>
+    {%- assign posts = site.posts | where_exp: "p", "p.preview != true" -%}
+    {%- if posts.size > 0 %}
+      {%- for post in posts limit: 12 %}
+      {% include tty/article-card.html post=post %}
+      {%- endfor %}
+      {%- if posts.size > 12 %}<p><a href="{{ '/archive/' | relative_url }}">All articles in the archive</a></p>{% endif %}
+    {%- else %}
+      <div class="tty-card"><p>No articles have been published yet. The first pieces will appear here.</p></div>
+    {%- endif %}
+  </section>
+
+  <aside class="tty-home-side" aria-label="Sections and newsletter">
+    {% include tty/newsletter.html %}
+    <section class="tty-home-sections" aria-labelledby="sections-title">
+      <h2 id="sections-title" class="tty-label-heading">Sections</h2>
+      <ul class="tty-link-list">
+        {%- for s in site.data.sections %}
+        <li><a href="{{ s[1].url | relative_url }}">{{ s[1].name | escape }}</a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </aside>
+</div>
+{{ content }}

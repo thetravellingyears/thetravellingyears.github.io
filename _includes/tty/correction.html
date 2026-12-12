@@ -1,0 +1,7 @@
+{%- comment -%}
+Nota de corrección visible (política de correcciones, D10):
+     include tty/correction.html date="2027-01-20" text="An earlier version gave the wrong train fare (EUR 29, not EUR 19)."
+{%- endcomment -%}
+<aside class="tty-correction" aria-label="Correction">
+  <p><strong>Correction, <time datetime="{{ include.date }}">{{ include.date | date: "%-d %B %Y" }}</time>:</strong> {{ include.text }}</p>
+</aside>

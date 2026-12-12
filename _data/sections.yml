@@ -1,0 +1,14 @@
+# Secciones y serie (D07). La clave es el valor de "section:" en el front matter de cada artículo.
+sitting-abroad:
+  name: "Sitting Abroad"
+  url: /sitting-abroad/
+getting-around:
+  name: "Getting Around"
+  url: /getting-around/
+money-and-rules:
+  name: "Money & Rules"
+  url: /money-and-rules/
+field-notes:
+  name: "Field Notes"
+  url: /field-notes/
+  series: true

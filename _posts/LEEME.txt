@@ -1,0 +1,2 @@
+Aquí van los artículos publicados: AAAA-MM-DD-titulo-en-ingles.md
+Use como modelo _drafts/plantilla-articulo.md.

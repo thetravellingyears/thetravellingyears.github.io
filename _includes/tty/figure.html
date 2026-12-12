@@ -1,0 +1,8 @@
+{%- comment -%}
+Foto propia con texto alternativo obligatorio y pie con qué, dónde (región o ciudad) y cuándo.
+     include tty/figure.html src="/assets/img/2027-01-24_narbonne_canal.jpg" alt="Canal de la Robine lined with plane trees on a grey morning" caption="Canal de la Robine, Narbonne, January 2027."
+{%- endcomment -%}
+<figure>
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" loading="lazy" decoding="async">
+  <figcaption>{{ include.caption }} Photo: The Travelling Years.</figcaption>
+</figure>

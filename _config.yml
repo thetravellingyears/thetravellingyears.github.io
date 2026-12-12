@@ -1,0 +1,84 @@
+# The Travelling Years · configuración del sitio (v1, a partir del kit D27)
+# ---------------------------------------------------------------
+# DIRECCIÓN DEL SITIO. Es lo único que cambia al pasar a dominio propio.
+#   Piloto (0 USD; repo thetravellingyears/thetravellingyears.github.io, rama main, raíz):
+#                          url: "https://thetravellingyears.github.io"   baseurl: ""
+#   Con dominio propio:    url: "https://thetravellingyears.com"         baseurl: ""
+# Ninguna plantilla escribe la dirección a mano: todo usa relative_url y absolute_url.
+url: "https://thetravellingyears.github.io"
+baseurl: ""
+
+# Texto visible de la dirección (pie, plantillas sociales, newsletter).
+display_domain: "thetravellingyears.github.io"
+# Contacto público. Mientras no lleve "@", la página About muestra un aviso en lugar del correo.
+# Piloto: buzón gratuito dedicado al medio. Con dominio: hello@thetravellingyears.com
+contact_email: "CAMBIAR-por-el-buzon-del-medio"
+
+title: "The Travelling Years"
+description: "Independent journalism for travellers over 60."
+lang: en-CA
+timezone: America/Vancouver
+logo: /assets/icons/icon-512.png
+# Firma de cada artículo (D26: "By the editor").
+byline: "By the editor"
+
+# NEWSLETTER: espacio preparado (ver INSTRUCCIONES, paso 6).
+# Mientras form_action esté vacío, el sitio muestra un aviso visible y ningún formulario.
+# Kit: Grow → Landing Pages & Forms → su formulario → Embed → HTML. Copie la dirección del
+#   atributo action (forma: https://app.kit.com/forms/NUMERO/subscriptions). Campo: email_address.
+# MailerLite (alternativa aprobada en D28): copie su action y cambie email_field a "fields[email]".
+newsletter:
+  form_action: ""
+  email_field: "email_address"
+  note: "We only ask for your email address. You will get a message to confirm it, and every issue has a one-click unsubscribe link."
+
+# Enlaces permanentes idénticos en cualquier dirección: /titulo-del-articulo/
+permalink: /:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Sin tema de GitHub: el sitio usa sus propias plantillas.
+theme: null
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+# RSS: solo artículos de _posts. Las páginas, la página de ejemplo y los borradores no entran nunca.
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      image: /assets/icons/icon-512.png
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  # Página de ejemplo: fuera del sitemap, con noindex y rótulo visible de ejemplo.
+  - scope:
+      path: "preview"
+    values:
+      preview: true
+      sitemap: false
+
+# Publicar desde la rama principal (no desde GitHub Actions): así GitHub crea el
+# archivo CNAME automáticamente el día que se añada el dominio propio.
+exclude:
+  - LEEME.md
+  - _posts/LEEME.txt
+  - assets/img/LEEME.txt
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/
+  - .jekyll-cache/

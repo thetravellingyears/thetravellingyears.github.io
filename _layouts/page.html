@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="tty-page">
+  <header class="tty-page-header">
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.description %}<p class="tty-dek">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="tty-prose">
+    {{ content }}
+  </div>
+</article>

@@ -1,0 +1,25 @@
+// Base tipográfica y de accesibilidad del Concepto A.
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--tty-paper); color: var(--tty-ink);
+  font-family: var(--tty-serif); font-size: var(--tty-fs-body); line-height: var(--tty-lh-body);
+  font-variation-settings: "opsz" 16; font-optical-sizing: auto;
+}
+h1, h2, h3 { font-family: var(--tty-serif); font-weight: 600; color: var(--tty-ink); line-height: var(--tty-lh-head);
+  font-optical-sizing: auto; text-wrap: balance; margin: 1.6em 0 .5em; }
+h1 { font-size: var(--tty-fs-h1); margin-top: 0; }
+h2 { font-size: var(--tty-fs-h2); line-height: 1.25; }
+h3 { font-size: var(--tty-fs-h3); line-height: 1.3; }
+p, ul, ol { margin: 0 0 1em; }
+.tty-prose { max-width: var(--tty-measure); }
+.tty-container { max-width: var(--tty-container); margin-inline: auto; padding-inline: max(16px, 4vw); }
+a { color: var(--tty-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--tty-link-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--tty-focus); outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; height: auto; }
+small, .tty-meta { font-family: var(--tty-sans); font-size: var(--tty-fs-small); color: var(--tty-muted); line-height: 1.45; }
+hr { border: 0; border-top: 1px solid var(--tty-rule); margin: var(--tty-space-6) 0; }
+.tty-skip { position: absolute; left: -9999px; top: 0; }
+.tty-skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--tty-paper); padding: 8px 12px; min-height: var(--tty-target); display: inline-flex; align-items: center; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
