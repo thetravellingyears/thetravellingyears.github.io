@@ -12,7 +12,7 @@ baseurl: ""
 display_domain: "thetravellingyears.github.io"
 # Contacto público. Mientras no lleve "@", la página About muestra un aviso en lugar del correo.
 # Piloto: buzón gratuito dedicado al medio. Con dominio: hello@thetravellingyears.com
-contact_email: "CAMBIAR-por-el-buzon-del-medio"
+contact_email: "thetravellingyears@gmail.com"
 
 title: "The Travelling Years"
 description: "Independent journalism on the opportunities and realities of travelling in retirement."
